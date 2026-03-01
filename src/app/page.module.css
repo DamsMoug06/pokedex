@@ -1,0 +1,168 @@
+.page {
+  min-height: 100vh;
+  padding: 1rem;
+  background: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--pokedex-screen);
+  border: 6px solid var(--pokedex-red);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 
+    0 0 0 4px var(--pokedex-red-dark),
+    0 10px 40px rgba(0, 0, 0, 0.5),
+    inset 0 0 30px rgba(135, 206, 235, 0.3);
+  position: relative;
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.main::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.05) 2px,
+      rgba(0, 0, 0, 0.05) 4px
+    );
+  pointer-events: none;
+  border-radius: 12px;
+  z-index: 0;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+  border-bottom: 4px solid var(--pokedex-red);
+  padding-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.logo {
+  width: 150px;
+  height: auto;
+  filter: brightness(1.1);
+}
+
+.headerTitle {
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--pokedex-text);
+  text-shadow: 
+    3px 3px 0px var(--pokedex-screen-dark),
+    6px 6px 12px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Courier New', monospace;
+  position: relative;
+}
+
+.headerTitle::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 80%;
+  background: var(--pokedex-red);
+  border-radius: 2px;
+}
+
+.headerArrow {
+  color: var(--pokedex-red);
+  font-size: 2rem;
+  animation: arrowBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes arrowBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.stats {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.stat {
+  background: var(--pokedex-screen-dark);
+  padding: 0.6rem 1.2rem;
+  border: 3px solid var(--pokedex-red);
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: bold;
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.2),
+    0 2px 4px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.stat::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  height: 30%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), transparent);
+  border-radius: 3px 3px 0 0;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 0.5rem;
+  }
+
+  .main {
+    padding: 1rem;
+  }
+
+  .logo {
+    width: 120px;
+  }
+
+  .headerTitle {
+    font-size: 1.3rem;
+  }
+
+  .stats {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

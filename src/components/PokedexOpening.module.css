@@ -1,0 +1,400 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #000;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.overlay.fadeOut {
+  animation: fadeOut 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.pokedexContainer {
+  position: relative;
+  perspective: 1000px;
+}
+
+.pokedex {
+  position: relative;
+  width: 450px;
+  height: 600px;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.pokedex.open {
+  transform: rotateX(-5deg) rotateY(2deg);
+}
+
+.topHalf {
+  width: 100%;
+  height: 55%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.screen {
+  width: 85%;
+  height: 75%;
+  margin: 0 auto;
+  margin-top: 5%;
+  background: #000;
+  border: 10px solid var(--pokedex-red);
+  border-radius: 15px 15px 0 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    inset 0 0 60px rgba(0, 0, 0, 0.9),
+    0 15px 40px rgba(0, 0, 0, 0.6),
+    0 0 0 4px var(--pokedex-red-dark);
+  transform: scale(0.9);
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.screen.powerOn {
+  transform: scale(1);
+  opacity: 1;
+  background: var(--pokedex-screen);
+  animation: screenFlicker 0.15s ease-in-out 3;
+}
+
+.screen.glow1 {
+  box-shadow: 
+    inset 0 0 60px rgba(0, 0, 0, 0.9),
+    0 15px 40px rgba(0, 0, 0, 0.6),
+    0 0 0 4px var(--pokedex-red-dark),
+    0 0 30px rgba(135, 206, 235, 0.4);
+}
+
+.screen.glow2 {
+  box-shadow: 
+    inset 0 0 60px rgba(0, 0, 0, 0.9),
+    0 15px 40px rgba(0, 0, 0, 0.6),
+    0 0 0 4px var(--pokedex-red-dark),
+    0 0 40px rgba(135, 206, 235, 0.6);
+}
+
+.screen.glow3 {
+  box-shadow: 
+    inset 0 0 60px rgba(0, 0, 0, 0.9),
+    0 15px 40px rgba(0, 0, 0, 0.6),
+    0 0 0 4px var(--pokedex-red-dark),
+    0 0 50px rgba(135, 206, 235, 0.8);
+}
+
+@keyframes screenFlicker {
+  0%, 100% { 
+    opacity: 0.9;
+    filter: brightness(0.95);
+  }
+  50% { 
+    opacity: 1;
+    filter: brightness(1.1);
+  }
+}
+
+.screenInner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo {
+  position: absolute;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  z-index: 2;
+}
+
+.logo.appear {
+  opacity: 1;
+  transform: scale(1);
+  animation: logoPulse 2s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+  0%, 100% { 
+    transform: scale(1);
+  }
+  50% { 
+    transform: scale(1.08);
+  }
+}
+
+.logoTop {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: var(--pokedex-text);
+  text-shadow: 
+    3px 3px 0px var(--pokedex-screen-dark),
+    6px 6px 12px rgba(0, 0, 0, 0.6);
+  letter-spacing: 6px;
+  font-family: 'Courier New', monospace;
+  line-height: 1;
+}
+
+.logoBottom {
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--pokedex-text);
+  text-shadow: 
+    3px 3px 0px var(--pokedex-screen-dark),
+    6px 6px 12px rgba(0, 0, 0, 0.6);
+  letter-spacing: 6px;
+  font-family: 'Courier New', monospace;
+  margin-top: -5px;
+  line-height: 1;
+}
+
+.logoSubtitle {
+  font-size: 1rem;
+  color: var(--pokedex-text);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+  letter-spacing: 3px;
+  font-family: 'Courier New', monospace;
+  margin-top: 10px;
+  opacity: 0.8;
+}
+
+.scanLines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.15) 3px,
+    rgba(0, 0, 0, 0.15) 6px
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.scanLines.active {
+  opacity: 1;
+  animation: scanMove 3s linear infinite;
+}
+
+@keyframes scanMove {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(30px); }
+}
+
+.gridPattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(91, 158, 235, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91, 158, 235, 0.15) 1px, transparent 1px);
+  background-size: 25px 25px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gridPattern.active {
+  opacity: 1;
+  animation: gridPulse 3s ease-in-out infinite;
+}
+
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+.pixelNoise {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.03) 2px, rgba(0, 0, 0, 0.03) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0, 0, 0, 0.03) 2px, rgba(0, 0, 0, 0.03) 4px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pixelNoise.active {
+  opacity: 1;
+}
+
+.screenBorder {
+  width: 100%;
+  height: 8px;
+  background: var(--pokedex-red-dark);
+  margin-top: -4px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.bottomHalf {
+  width: 100%;
+  height: 45%;
+  background: var(--pokedex-red);
+  border: 10px solid var(--pokedex-red-dark);
+  border-top: none;
+  border-radius: 0 0 15px 15px;
+  position: relative;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+.hinge {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 12px;
+  background: var(--pokedex-red-dark);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.controls {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 100%;
+  padding: 2rem;
+}
+
+.button {
+  width: 50px;
+  height: 50px;
+  background: var(--pokedex-red-dark);
+  border: 4px solid #000;
+  border-radius: 50%;
+  box-shadow: 
+    inset 0 3px 6px rgba(0, 0, 0, 0.4),
+    0 3px 6px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+.button::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+}
+
+.dPad {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  gap: 4px;
+  width: 80px;
+  height: 80px;
+}
+
+.dPadUp,
+.dPadDown {
+  grid-column: 2;
+  background: var(--pokedex-red-dark);
+  border: 3px solid #000;
+  border-radius: 4px;
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.dPadCenter {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  gap: 4px;
+}
+
+.dPadLeft,
+.dPadRight {
+  flex: 1;
+  background: var(--pokedex-red-dark);
+  border: 3px solid #000;
+  border-radius: 4px;
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.light {
+  position: absolute;
+  top: 20%;
+  right: -30px;
+  width: 15px;
+  height: 15px;
+  background: #000;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.light.active {
+  opacity: 1;
+  animation: lightBlink 1s ease-in-out infinite;
+  background: #00ff00;
+  box-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+}
+
+@keyframes lightBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@media (max-width: 600px) {
+  .pokedex {
+    width: 350px;
+    height: 500px;
+  }
+
+  .logoTop {
+    font-size: 2.5rem;
+  }
+
+  .logoBottom {
+    font-size: 2rem;
+  }
+}
