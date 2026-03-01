@@ -1,0 +1,50 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.label {
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+  color: var(--pokedex-text);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.select {
+  padding: 0.5rem 1rem;
+  border: 4px solid var(--pokedex-red);
+  border-radius: 6px;
+  background: var(--pokedex-screen-dark);
+  color: var(--pokedex-text);
+  font-size: 0.9rem;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  flex: 1;
+  text-transform: uppercase;
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s;
+}
+
+.select:focus {
+  outline: none;
+  border-color: var(--pokedex-red-dark);
+  background: var(--pokedex-screen);
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.2),
+    0 0 0 2px var(--pokedex-red-dark),
+    0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.select option {
+  background: var(--pokedex-screen-dark);
+  color: var(--pokedex-text);
+  padding: 0.5rem;
+}
